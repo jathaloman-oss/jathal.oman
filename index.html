@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-page="index">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جذل | جذلٌ في الديار، وعيدٌ بالأنوار</title>
+  <meta name="description" content="جذل: رحلة تفاعلية عبر محافظات سلطنة عُمان للتعرف على أعيادها ومناسباتها وفنونها وأكلاتها.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3b2e'/%3E%3Cpath d='M32 10l5 9 10-1-5 9 7 8-10 2-2 10-5-7-5 7-2-10-10-2 7-8-5-9 10 1z' fill='%23d4af5f'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="جذل">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ========== شاشة التحميل ========== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__star"></div>
+    <div class="loader__word">جذل</div>
+  </div>
+  <!-- ========== الترويسة ========== -->
+  <header class="nav" id="nav">
+    <a href="index.html" class="nav__logo" aria-label="جذل">
+      <span class="nav__star"></span>
+      <span class="nav__word" data-i18n="brand">جذل</span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="index.html" class="is-current" aria-current="page" data-i18n="nav.home">الرئيسية</a>
+      <a href="occasions.html" data-i18n="nav.occasions">المناسبات</a>
+      <a href="map.html" data-i18n="nav.map">خريطة الأفراح</a>
+      <a href="gallery.html" data-i18n="nav.gallery">المعرض</a>
+      <a href="play.html" data-i18n="nav.play">العب واحتفل</a>
+      <a href="card.html" data-i18n="nav.card">بطاقة العيد</a>
+      <a href="wall.html" data-i18n="nav.wall">رسائل لعُمان</a>
+      <a href="team.html" data-i18n="nav.team">الفريق</a>
+      <a href="sources.html" data-i18n="nav.sources">المصادر</a>
+    </nav>
+    <div class="nav__tools">
+      <button class="install-btn" id="installBtn" hidden><span>📲</span><b data-i18n="app.install">ثبّت التطبيق</b></button>
+      <button class="lang-btn" id="langBtn" aria-label="Switch language">EN</button>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <main>
+<!-- ========== الرئيسية ========== -->
+    <section class="hero" id="home">
+      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/images/home-hero.jpg">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero__shade"></div>
+      <div class="hero__pattern"></div>
+      <canvas class="hero__sky" id="heroSky" aria-hidden="true"></canvas>
+      <div class="hero__lanterns" id="heroLanterns" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow" data-i18n="hero.eyebrow">سلطنة عُمان · أعيادٌ ومواسم</p>
+        <h1 class="hero__title"><span data-i18n="brand">جذل</span></h1>
+        <p class="hero__tagline" data-i18n="hero.tagline">جذلٌ في الديار، وعيدٌ بالأنوار</p>
+        <p class="hero__lead" data-i18n="hero.lead">رحلة عبر محافظات عُمان الإحدى عشرة، نتعرّف فيها كيف تحتفل كل منطقة بأعيادها، بفنونها وأكلاتها، ونشارك الفرحة ببطاقة من تصميمك.</p>
+        <div class="hero__actions">
+          <a href="map.html" class="btn btn--gold" data-i18n="hero.cta1">ابدأ الرحلة</a>
+          <a href="card.html" class="btn btn--ghost" data-i18n="hero.cta2">صمّم بطاقتك</a>
+        </div>
+      </div>
+
+      <div class="hero__next" id="heroNext">
+        <span class="hero__next-label" data-i18n="hero.next">المناسبة القادمة</span>
+        <strong class="hero__next-name" id="heroNextName">—</strong>
+        <div class="countdown" id="heroCountdown">
+          <div><b data-cd="d">0</b><span data-i18n="cd.d">يوم</span></div>
+          <div><b data-cd="h">0</b><span data-i18n="cd.h">ساعة</span></div>
+          <div><b data-cd="m">0</b><span data-i18n="cd.m">دقيقة</span></div>
+          <div><b data-cd="s">0</b><span data-i18n="cd.s">ثانية</span></div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="انزل"><span></span></a>
+    </section>
+
+<!-- ========== عن جذل ========== -->
+    <section class="about" id="about">
+      <div class="container about__grid">
+        <div class="about__text reveal">
+          <span class="kicker" data-i18n="about.kicker">ما معنى جذل؟</span>
+          <h2 class="title" data-i18n="about.title">الجَذَل هو الفرح</h2>
+          <p data-i18n="about.p">كلمة عربية فصيحة تعني الفرح والسرور. ومن هنا انطلقت فكرتنا: أن نجمع أفراح عُمان في مكان واحد، من تكبيرات صباح العيد إلى دخان التنور، ومن طبول الرزحة إلى ضحكات الأطفال في القرنقشوه.</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><b data-count="11">0</b><span data-i18n="stat.gov">محافظة</span></div>
+          <div class="stat"><b data-count="7">0</b><span data-i18n="stat.occ">مناسبات</span></div>
+          <div class="stat"><b data-count="6">0</b><span data-i18n="stat.unesco">فنون في قائمة اليونسكو</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== استكشف جذل ========== -->
+    <section class="section explore" id="explore">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="kicker" data-i18n="ex.kicker">استكشف جذل</span>
+          <h2 class="title" data-i18n="ex.title">رحلتك في أفراح عُمان تبدأ هنا</h2>
+          <div class="divider"><i></i></div>
+        </header>
+        <div class="ex-grid">
+          <a class="ex ex--big reveal" href="occasions.html" style="background-image:url('assets/images/occasion-eid-fitr.jpg')"><span class="ex__ic">🗓️</span><strong data-i18n="nav.occasions">المناسبات</strong><span data-i18n="ex.occ">سبع مناسبات عمانية بعاداتها وعدّ تنازلي لكل واحدة</span></a>
+          <a class="ex ex--big reveal" href="map.html" style="background-image:url('assets/images/gov-dakhiliyah-place.jpg')"><span class="ex__ic">🗺️</span><strong data-i18n="nav.map">خريطة الأفراح</strong><span data-i18n="ex.map">إحدى عشرة محافظة، لكل وحدة فنّها وأكلتها في العيد</span></a>
+          <a class="ex reveal" href="gallery.html" style="background-image:url('assets/images/gallery-art-2.jpg')"><span class="ex__ic">🥁</span><strong data-i18n="nav.gallery">المعرض</strong><span data-i18n="ex.gal">صور وفيديوهات وأصوات العيد</span></a>
+          <a class="ex reveal" href="play.html" style="background-image:url('assets/images/gallery-food-1.jpg')"><span class="ex__ic">🎮</span><strong data-i18n="nav.play">العب واحتفل</strong><span data-i18n="ex.play">إطار صورتك، ولعبة الشوا، وخزانة العيد</span></a>
+          <a class="ex reveal" href="card.html" style="background-image:url('assets/images/gallery-eid-1.jpg')"><span class="ex__ic">💌</span><strong data-i18n="nav.card">بطاقة العيد</strong><span data-i18n="ex.card">صمّم بطاقة تهنئة باسمك</span></a>
+          <a class="ex ex--night reveal" href="wall.html"><span class="ex__ic">🏮</span><strong data-i18n="nav.wall">رسائل لعُمان</strong><span data-i18n="ex.wall">أضئ فانوساً برسالة حب لعُمان</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__word" data-i18n="brand">جذل</div>
+    <p data-i18n="hero.tagline">جذلٌ في الديار، وعيدٌ بالأنوار</p>
+    <div class="social">
+      <a class="social__a" href="https://www.instagram.com/jathal.oman/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span dir="ltr">@jathal.oman</span></a>
+      <a class="social__a" href="mailto:jathal.oman@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span dir="ltr">jathal.oman@gmail.com</span></a>
+    </div>
+    <p class="footer__small">© <span id="year"></span> · <span data-i18n="footer">فريق جذل – صُنع في سلطنة عُمان 🇴🇲</span></p>
+  </footer>
+
+  <!-- ========== نافذة التفاصيل ========== -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__panel" role="dialog" aria-modal="true">
+      <button class="modal__close" data-close aria-label="إغلاق">×</button>
+      <div class="modal__body" id="modalBody"></div>
+    </article>
+  </div>
+
+  <!-- ========== عارض الصور ========== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" data-lb-close aria-label="إغلاق">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="السابق">‹</button>
+    <figure class="lightbox__fig" id="lbFig"></figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="التالي">›</button>
+  </div>
+
+  <!-- ========== المساعد الذكي جُذيّل ========== -->
+  <button class="chat-fab" id="chatFab" aria-label="تحدث مع جُذيّل">
+    <img class="chat-fab__img" src="assets/judhayl/avatar.webp" alt="" width="64" height="64">
+    <span class="chat-fab__ping"></span>
+  </button>
+  <section class="chat" id="chat" aria-hidden="true">
+    <header class="chat__head">
+      <span class="chat__avatar"><img src="assets/judhayl/avatar.webp" alt="" width="44" height="44"></span>
+      <div>
+        <strong data-i18n="chat.name">جُذيّل</strong>
+        <small data-i18n="chat.role">رفيقك في رحلة أفراح عُمان</small>
+      </div>
+      <button class="chat__close" id="chatClose" aria-label="إغلاق">×</button>
+    </header>
+    <div class="chat__msgs" id="chatMsgs"></div>
+    <div class="chat__quick" id="chatQuick"></div>
+    <form class="chat__form" id="chatForm">
+      <input type="text" id="chatInput" autocomplete="off" maxlength="300" data-i18n-ph="chat.ph" placeholder="اسأل جُذيّل…">
+      <button type="submit" aria-label="إرسال">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11.5 21 3l-8.5 18-2-7.5z" fill="currentColor"/></svg>
+      </button>
+    </form>
+    <p class="chat__note" data-i18n="chat.note">الإجابات يولّدها الذكاء الاصطناعي وقد تحتوي على أخطاء.</p>
+  </section>
+  <script src="js/data.js"></script>
+  <script src="js/zh.js"></script>
+  <script src="js/map-data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

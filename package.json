@@ -1,0 +1,8 @@
+{
+  "name": "jathal",
+  "private": true,
+  "description": "جذل – أعياد عُمان ومناسباتها",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

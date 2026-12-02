@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جذل – فحص الملفات</title>
+<style>
+  body { font-family: Tahoma, sans-serif; background: #f8f2e4; color: #1f1b14; margin: 0; padding: 24px; }
+  h1 { color: #0b3b2e; margin: 0 0 6px; }
+  .sum { display: flex; gap: 12px; margin: 16px 0; flex-wrap: wrap; }
+  .sum div { padding: 12px 20px; border-radius: 12px; font-weight: bold; font-size: 18px; }
+  .ok { background: #d8f0dc; color: #145a26; } .bad { background: #f8d7d7; color: #8a1111; }
+  .warn { background: #fff1c9; color: #7a5600; padding: 14px 18px; border-radius: 12px; margin: 12px 0; line-height: 1.8; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+  td, th { padding: 9px 12px; border-bottom: 1px solid #eee; text-align: right; font-size: 15px; }
+  th { background: #0b3b2e; color: #ecd49a; }
+  code { direction: ltr; display: inline-block; }
+  tr.no td { background: #fff5f5; }
+  .f { display: flex; gap: 8px; margin: 10px 0; }
+  .f button { padding: 8px 16px; border-radius: 99px; border: 1px solid #0b3b2e; background: #fff; cursor: pointer; font: inherit; }
+  .f button.on { background: #0b3b2e; color: #fff; }
+</style>
+</head>
+<body>
+  <h1>🔍 فحص ملفات موقع جذل</h1>
+  <p>هذي الصفحة تتأكد إن كل صورة وفيديو وصوت موجود في مكانه الصح وباسمه الصح.</p>
+  <div id="proto"></div>
+  <div class="sum"><div class="ok" id="nOk">✅ موجود: 0</div><div class="bad" id="nBad">❌ ناقص: 0</div></div>
+  <div class="f"><button class="on" data-f="all">الكل</button><button data-f="bad">الناقص فقط</button></div>
+  <table>
+    <thead><tr><th>الحالة</th><th>النوع</th><th>المكان والاسم المطلوب بالضبط</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="warn" style="margin-top:20px">
+    <b>أشهر أسباب ❌:</b><br>
+    ١) الملف موجود بس في مجلد غلط، مثلاً الصور لازم تكون داخل <code>assets/images</code> والفيديو داخل <code>assets/video</code>.<br>
+    ٢) الاسم فيه اختلاف بسيط، مثل حرف كبير أو مسافة أو <code>.jpg.jpg</code> أو <code>.jpeg</code> بدل <code>.jpg</code>.<br>
+    ٣) فيه مجلد مكرر، مثل <code>jathal/jathal/assets</code>.<br>
+    ٤) الفيديو مسمّى <code>.jpg</code> بالغلط.
+  </div>
+
+<script src="js/data.js"></script>
+<script>
+  const D = JATHAL;
+  if (location.protocol === "file:") {
+    document.getElementById("proto").innerHTML = '<div class="warn">⚠️ الصفحة مفتوحة مباشرة من الملف. الأفضل تفتحينها بـ <b>Live Server</b> من VS Code.</div>';
+  }
+  const list = [];
+  const add = (src, why) => { if (!list.find((x) => x.src === src)) list.push({ src, why }); };
+  add("assets/video/hero.mp4", "فيديو الرئيسية");
+  add("assets/images/home-hero.jpg", "صورة الرئيسية");
+  D.occasions.forEach((o) => add(o.img, "مناسبة: " + o.title.ar));
+  Object.entries(D.governorates).forEach(([k, g]) => {
+    add(`assets/images/gov-${k}-place.jpg`, g.name.ar + " – المكان");
+    add(g.artMedia, g.name.ar + " – الفن");
+    add(`assets/images/gov-${k}-food.jpg`, g.name.ar + " – الأكلة");
+  });
+  D.gallery.forEach((g) => add(g.src, "المعرض: " + g.cap.ar));
+  D.sounds.forEach((s) => add(s.src, "صوت: " + s.title.ar));
+
+  let ok = 0, bad = 0;
+  const tbody = document.getElementById("rows");
+  list.forEach((item) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>⏳</td><td>${item.why}</td><td><code>${item.src}</code></td>`;
+    tbody.append(tr);
+    const done = (good) => {
+      tr.cells[0].textContent = good ? "✅" : "❌";
+      tr.className = good ? "yes" : "no";
+      good ? ok++ : bad++;
+      document.getElementById("nOk").textContent = "✅ موجود: " + ok;
+      document.getElementById("nBad").textContent = "❌ ناقص: " + bad;
+    };
+    let el;
+    if (/\.mp4$/i.test(item.src)) { el = document.createElement("video"); el.preload = "metadata"; el.onloadedmetadata = () => done(true); }
+    else if (/\.mp3$/i.test(item.src)) { el = document.createElement("audio"); el.preload = "metadata"; el.onloadedmetadata = () => done(true); }
+    else { el = new Image(); el.onload = () => done(true); }
+    el.onerror = () => done(false);
+    el.src = item.src;
+  });
+  document.querySelectorAll(".f button").forEach((b) => b.onclick = () => {
+    document.querySelectorAll(".f button").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#rows tr").forEach((tr) => tr.style.display = b.dataset.f === "bad" && tr.className !== "no" ? "none" : "");
+  });
+</script>
+</body>
+</html>

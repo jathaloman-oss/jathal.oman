@@ -1,0 +1,28 @@
+/* جذل – عامل الخدمة: يخلي الموقع يشتغل كتطبيق، ويفتح الصفحات المحفوظة بدون إنترنت */
+const VERSION = "jathal-v3";
+const CORE = [
+  "index.html", "occasions.html", "map.html", "gallery.html", "play.html", "card.html", "wall.html", "team.html", "sources.html",
+  "css/style.css", "css/fonts.css", "js/data.js", "js/zh.js", "js/map-data.js", "js/script.js", "js/play.js", "js/shuwa.js", "js/dress.js",
+  "assets/icons/icon-192.png", "manifest.webmanifest"
+];
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", (e) => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== location.origin || url.pathname.startsWith("/api/") || url.pathname.endsWith(".mp4") || url.pathname.endsWith(".mp3")) return;
+  if (req.mode === "navigate" || url.pathname.endsWith(".html")) {
+    // الصفحات: من الإنترنت أولاً عشان التحديثات تظهر، والنسخة المحفوظة إذا ما فيه إنترنت
+    e.respondWith(fetch(req).then((r) => { const cp = r.clone(); caches.open(VERSION).then((c) => c.put(req, cp)); return r; })
+      .catch(() => caches.match(req).then((r) => r || caches.match("index.html"))));
+    return;
+  }
+  // باقي الملفات: من المحفوظ فوراً، ويتحدث في الخلفية
+  e.respondWith(caches.match(req).then((hit) => {
+    const net = fetch(req).then((r) => { if (r.ok) { const cp = r.clone(); caches.open(VERSION).then((c) => c.put(req, cp)); } return r; }).catch(() => hit);
+    return hit || net;
+  }));
+});
